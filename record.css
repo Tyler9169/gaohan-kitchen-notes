@@ -106,3 +106,8 @@ body[data-native-case="gaohan"] .case-cover{min-height:0}
  .jr-lead{margin:10px 0 16px;line-height:1.75}
  .jr-ch{margin-top:20px;padding-top:18px}
 }
+
+.jr-strip .jr-fig > a {display:block}
+@media (max-width:720px) {
+ .jr-strip {grid-template-columns:minmax(0,1fr)}
+}
