@@ -143,22 +143,13 @@
    blocks.push({t:'内容参考',l:'',b:$('#reference-table-template').innerHTML});
   }
   $('#account-panel').innerHTML='<h2 class="archive-title">'+archiveTitle(active)+'</h2><p class="archive-scope">'+(active==='bin'?'2025.07–10 · 离职后公开的 22 部作品':active==='gaohan'?'以下播放与互动为账号作品累计值。':'同一内容跨账号、跨平台发布分别计数。')+'</p>'+blocks.map((x,i)=>block(String(i+1).padStart(2,'0'),x.t,x.l,x.b)).join('');
-  const studio=$('#fish-studio');
-  if(studio)studio.addEventListener('click',event=>{
-   const selected=event.target.closest('button[data-library]');
-   if(!selected)return;
-   studio.querySelectorAll('[data-library]').forEach(button=>button.setAttribute('aria-pressed',String(button===selected)));
-   studio.querySelectorAll('[data-view]').forEach(panel=>panel.hidden=panel.dataset.view!==selected.dataset.library);
-  });
-  const filter=$('#account-filter');
-  if(filter)filter.addEventListener('input',()=>{
-   const term=filter.value.trim().toLowerCase();
-   let shown=0;
-   document.querySelectorAll('#reference-rows tr').forEach(row=>{
-    row.hidden=!row.textContent.toLowerCase().includes(term);
-    if(!row.hidden)shown++;
-   });
-   $('#reference-count').textContent=shown+' 个账号';
+  const desks=$('#food-tools');
+  if(desks) desks.addEventListener('change',event=>{
+   const select=event.target.closest('.desk-pick select');
+   if(!select)return;
+   for(const page of select.closest('.work-desk').querySelectorAll('[data-page]')){
+    page.hidden=page.dataset.page!==select.value;
+   }
   });
   TL.items=buildItems();TL.sel=TL.sel&&TL.items.some(i=>i.key===TL.sel)?TL.sel:(TL.items.length?TL.items[0].key:null);TL.hover=-1;TL.ready=true;
   drawAll();
@@ -385,8 +376,8 @@ function bindBarsNavigation(){
  let revealObserver;
  function revealSections(){
   revealObserver?.disconnect();
-  const nodes=[...document.querySelectorAll('.case-main,.ah-copy')];
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const nodes=[...document.querySelectorAll('.case-main')];
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-shown');revealObserver.unobserve(e.target)}}),{threshold:0});
   nodes.forEach(el=>{el.classList.add('t-stagger');[...el.children].forEach((c,i)=>{c.classList.add('t-stagger-line');if(i)c.classList.add('t-stagger-line--2')});revealObserver.observe(el)});
  }
