@@ -147,9 +147,20 @@
   if(desks) desks.addEventListener('change',event=>{
    const select=event.target.closest('.desk-pick select');
    if(!select)return;
-   for(const page of select.closest('.work-desk').querySelectorAll('[data-page]')){
+   for(const page of select.closest('.tool-reading').querySelectorAll('[data-page]')){
     page.hidden=page.dataset.page!==select.value;
    }
+  });
+  if(desks) desks.addEventListener('click',event=>{
+   const card=event.target.closest('[data-tool]');
+   if(card){
+    const dialog=document.getElementById(card.getAttribute('aria-controls'));
+    dialog.showModal();
+    dialog.scrollTop=0;
+    return;
+   }
+   const dialog=event.target.closest('.fish-tool-view');
+   if(dialog && (event.target.closest('[data-dismiss]') || event.target===dialog)) dialog.close();
   });
   TL.items=buildItems();TL.sel=TL.sel&&TL.items.some(i=>i.key===TL.sel)?TL.sel:(TL.items.length?TL.items[0].key:null);TL.hover=-1;TL.ready=true;
   drawAll();
